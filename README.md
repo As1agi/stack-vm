@@ -19,7 +19,7 @@ Here is an example program to add two numbers then stop the vm.
 ```C++
 int main(){
     STACKVM vm;
-    std::vector<i32> prog{3,5,0x40000001,0x40000000,}; 
+    std::vector<i32> prog{3,5,0x40000001,0x40000000}; 
     vm.loadProgram(prog); //load the programme into memory
     vm.run(); //run the virtual machine
     return 0;
