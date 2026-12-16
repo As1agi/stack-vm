@@ -1,5 +1,4 @@
 Simple Stack-Based 32-bit Virtual Machine Build in C++.
-
 **Made with love**
 
 ### How it works
@@ -10,16 +9,14 @@ The virtual-machine runs in a loop where it executes 3 functions each turn (Fetc
 * Execute() - uses the decoded information to perform operations on the data.
 
 The program lives in main.cpp and is a vector of 32-bit instructions and data.
-
 Before we run the virtual-machine we first have to load the program into memory using the vm.loadProgram() function.
-
 #### example program
 Here is an example program to add two numbers then stop the vm.
 
 ```C++
 int main(){
     STACKVM vm;
-    std::vector<i32> prog{3,5,0x40000001,0x40000000}; 
+    std::vector<i32> prog{3,5,0x40000001,0x40000000,}; 
     vm.loadProgram(prog); //load the programme into memory
     vm.run(); //run the virtual machine
     return 0;
