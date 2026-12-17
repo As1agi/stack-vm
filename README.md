@@ -36,7 +36,7 @@ This is a simple programme to add 3 and 2 then stop execution.
 While still in the *build/* directory, run:
 
 ```bash
-./assembler example.asm o.bin
+./assembler example.svm o.bin
 ```
 
 This parses the input file and outputs a binary file containing the instructions.
