@@ -1,9 +1,7 @@
+#include "assembler.hpp"
 #include <iostream>
 #include <fstream>
-#include <sstream>
 #include <string>
-
-typedef int32_t i32;
 
 int main(int argc, char *argv[])
 {
@@ -28,8 +26,7 @@ int main(int argc, char *argv[])
 
 	// std::string strings = ss.str();
 	//  std::cout << strings << std::endl;
-
-	i32 instructions = assemble(&ss);
+	instructions instructions = assemble(&ss);
 
 	// lexer converts the instructions into raw hex
 
@@ -42,11 +39,45 @@ int main(int argc, char *argv[])
 	return 0;
 }
 
-i32 assemble(std::stringstream *progr)
+std::vector<i32> assemble(std::stringstream *progr)
 {
-	std::string line;
+	string line;
+	instructions instructions = {};
 	// we loop line by line and inteprate each command then append it as an instruction
 	while (std::getline(*progr, line))
 	{
+		// supper simple assembler
+		str_vec tokens = tokenize(line);
+		for (auto token : tokens)
+		{
+			std::cout << token << std::endl;
+		}
+		//"PUSH" "20"
 	}
+
+	return instructions;
+}
+
+str_vec tokenize(string line)
+{
+	char current;
+	string token;
+	str_vec tokens;
+	for (auto current : line)
+	{
+		if (current == ' ' && !token.empty()) // white space is used as some delimiter to separate the values and instruction ids
+		{
+			tokens.push_back(token); // add the token to the tokens
+			token.clear();
+			continue;
+		}
+		token += current;
+	}
+
+	if (!token.empty())
+	{
+		tokens.push_back(token);
+	}
+
+	return tokens;
 }
