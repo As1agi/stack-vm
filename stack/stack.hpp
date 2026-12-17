@@ -1,31 +1,32 @@
 #ifndef STACK_H
 #define STACK_H
 
-#include<vector>
-#include<iostream>
+#include <vector>
+#include <iostream>
 typedef int32_t i32;
 
-class STACKVM {
-    i32 pc=100;
-    i32 sp=0; //grows upwards
-    i32 typ=0;
-    i32 dat=0;
-    i32 running=0;
-   
-    i32 getData(i32 instruction);
-    i32 getType(i32 instruction);
+class STACKVM
+{
+	i32 pc = 100;
+	i32 sp = 0; // grows upwards
+	i32 typ = 0;
+	i32 dat = 0;
+	i32 running = 0;
 
-    std::vector<i32> memory;
+	i32 getData(i32 instruction);
+	i32 getType(i32 instruction);
 
-    void fetch();
-    void decode();
-    void execute();
-    void doPrimitive();
+	std::vector<i32> memory;
 
-    public:
-        STACKVM();
-        void run();
-        void loadProgram(std::vector<i32> program);
+	void fetch();
+	void decode();
+	void execute();
+	void doPrimitive();
+
+public:
+	STACKVM();
+	void run();
+	void loadProgram(std::vector<i32> program);
 };
 
 #endif

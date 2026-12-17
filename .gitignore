@@ -2,3 +2,4 @@ notes.md
 *.o
 *.vscode
 *.s
+*build

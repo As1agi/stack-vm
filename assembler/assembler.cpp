@@ -27,36 +27,34 @@ int main(int argc, char *argv[])
 	ss << programme_file.rdbuf();
 	programme_file.close();
 
-	// if (programme_file.is_open())
-	// {
-	// 	std::cout << "Error closing programme file" << std::endl;
-	// 	exit(0);
-	// }
-
-	// std::string strings = ss.str();
-	//  std::cout << strings << std::endl;
 	instructions instructions = assemble(&ss);
 	for (auto ins : instructions)
 	{
-		std::printf("0x%07x\n", ins);
+		std::printf("0x%08x\n", ins);
 	}
 
 	// write to output file
 	std::ofstream outfile;
 	if (argv[2] != NULL)
 	{
-		outfile.open(argv[2]);
+		outfile.open(argv[2], std::ios::binary);
 	}
 	else
 	{
-		outfile.open(outfilepath);
+		outfile.open(outfilepath, std::ios::binary);
 	}
 
 	if (!outfile.is_open())
 	{
 		std::cerr << "Error opening oufile" << std::endl;
+		return 1;
 	}
 
+	if (!instructions.empty())
+	{
+		outfile.write(reinterpret_cast<const char *>(instructions.data()), instructions.size() * sizeof(int32_t));
+	}
+	outfile.close();
 	return 0;
 }
 
@@ -68,14 +66,8 @@ std::vector<i32> assemble(std::stringstream *progr)
 	while (std::getline(*progr, line))
 	{
 		// supper simple assembler , we parse line by line
-
 		str_vec tokens = tokenize(line);
-		// "PUSH" "20" "ADD"
-
 		currentIns = parse(&tokens);
-		// 20 , 0x40000001
-
-		// append ins to the prog ins
 		for (auto x : currentIns)
 		{
 			progIns.push_back(x);
@@ -84,18 +76,18 @@ std::vector<i32> assemble(std::stringstream *progr)
 
 	return progIns;
 }
-// type = 0xc0000000 //mask for the type
-// data = 0x3fffffff //mask for the data
 
-// #### Instruction types
-// * 0 - Positive integer (0x0XXXXXXX)
-// * 1 - Primitive instruction (0x4XXXXXXX)
-// * 2-  negative integer (0x8XXXXXXX)
-// * 3 - undefined (0x12XXXXXX)
-
-// * ADD  (0x40000001) - Add the top-most items in the stack
-// * HALT  (0x4000000) - Stop the VM from running
-
+// #### masks
+//  type = 0xc0000000 //mask for the type
+//  data = 0x3fffffff //mask for the data
+//  #### Instruction types
+//  * 0 - Positive integer (0x0XXXXXXX)
+//  * 1 - Primitive instruction (0x4XXXXXXX)
+//  * 2-  negative integer (0x8XXXXXXX)
+//  * 3 - undefined (0x12XXXXXX)
+//  #### primitive instructions
+//  * ADD  (0x40000001) - Add the top-most items in the stack
+//  * HALT  (0x4000000) - Stop the VM from running
 instructions parse(str_vec *tokens)
 {
 	instructions is = {};
@@ -111,8 +103,15 @@ instructions parse(str_vec *tokens)
 		}
 		else if (isInteger(token))
 		{
-			is.push_back(int32_t(std::stoi(token)) & 0x3fffffff); // push the interger in 32bits I suppose
-																  // max value for the data is 0x3fffffff
+			long long value = std::stoll(token);
+
+			if (value < 0 || value > 0x3fffffffLL)
+			{
+				std::cerr << "Integer exceeds 30-bit payload range.\n";
+				return instructions{};
+			}
+
+			is.push_back(static_cast<i32>(value));
 			continue;
 		}
 		else if (token == "ADD")
