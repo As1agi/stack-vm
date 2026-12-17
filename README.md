@@ -8,22 +8,57 @@ The virtual-machine runs in a loop where it executes 3 functions each turn (Fetc
 * Decode() - Decodes the instructions in the program counter to retrieve the data and type of instruction.
 * Execute() - uses the decoded information to perform operations on the data.
 
-The program lives in main.cpp and is a vector of 32-bit instructions and data.
-Before we run the virtual-machine we first have to load the program into memory using the vm.loadProgram() function.
-#### example program
-Here is an example program to add two numbers then stop the vm.
+#### How to use
+#### 1. Compile the Stack-vm and Assembler
+Run:
 
-```C++
-int main(){
-    STACKVM vm;
-    std::vector<i32> prog{3,5,0x40000001,0x40000000,}; 
-    vm.loadProgram(prog); //load the programme into memory
-    vm.run(); //run the virtual machine
-    return 0;
-}
+```Makefile
+make all
+```
+in the project's root directory to compile the assembler and stack-vm binaries.
 
+#### 2. Create the input file for the assembler
+This file contains instructions that should be parsed by the Assembler, it can have any extension(etc .asm , .txt , .svm).
+
+Change to the *build/* directory and create a file named example.svm.
+
+Ensure the contentes of example.svm are as follows.
+```asm 
+PUSH 2  //push 2 to the stack
+PUSH 3  //
+ADD		//add 3 and 2 
+HALT	//stop execution
+```
+This is a simple programme to add 3 and 2 then stop execution.
+
+#### 3. Parse the input file
+
+While still in the *build/* directory, run:
+
+```bash
+	./assembler example.asm o.bin
 ```
 
+This parses the input file and outputs a binary file containing the instructions.
+
+#### 4. Load the Binary file and execute the instruction
+
+While still in the *build/* directory, run:
+```
+	./stack-vm o.bin
+```
+
+This loads the instructions in the binary file and executes them.
+
+expected output:
+```bash
+2
+3
+add : 2 + 3
+5
+halt
+5
+```
 
 ### Instructions
 

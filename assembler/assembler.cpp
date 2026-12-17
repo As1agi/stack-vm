@@ -4,7 +4,7 @@
 #include <string>
 #include <cctype>
 #include <string>
-string outfilepath = "ass.bin";
+string outfilepath = "o.bin";
 int main(int argc, char *argv[])
 {
 	if (argc < 2)

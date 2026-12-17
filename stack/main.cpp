@@ -7,13 +7,17 @@ int main(int argc, char *argv[])
 
 	if (argc < 2)
 	{
-		std::cout << "usage : " << argv[0] << "[input bin file]" << std::endl;
+		std::cout << "usage : " << argv[0] << " [binfile]" << std::endl;
 		exit(0);
 	}
 
 	STACKVM vm;
 
 	std::vector<i32> instructions = loadProgram(argv[1]);
+
+	vm.loadProgram(instructions);
+	vm.run();
+
 	return 0;
 }
 
