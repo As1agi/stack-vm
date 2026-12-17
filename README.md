@@ -22,7 +22,7 @@ This file contains instructions that should be parsed by the Assembler, it can h
 
 Change to the *build/* directory and create a file named example.svm.
 
-Ensure the contentes of example.svm are as follows.
+Ensure the contents of example.svm are as follows.
 ```asm 
 PUSH 2  //push 2 to the stack
 PUSH 3	//push 2 to the stack
